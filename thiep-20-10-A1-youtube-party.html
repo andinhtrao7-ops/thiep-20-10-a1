@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Women’s Day 20/10 – A1 Edition (Party)</title>
+<meta name="theme-color" content="#f8c6de">
+<style>
+  :root{
+    --pink:#f7c6dc;
+    --hotpink:#ff6fa7;
+    --magenta:#ff2b86;
+    --gold:#ffd166;
+    --bg:#fff0f6;
+  }
+  html,body{height:100%;margin:0}
+  body{
+    background: radial-gradient(1200px 800px at 50% 40%, #ffe6f3 0%, #ffd9ee 35%, #ffd1ea 60%, #ffe6f3 100%),
+                linear-gradient(180deg, #fff7fb 0%, #ffe6f3 60%, #ffd9ee 100%);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, "Noto Color Emoji", "Apple Color Emoji", sans-serif;
+    color:#7a2a53;
+    overflow:hidden;
+  }
+  /* Top title block */
+  .title-wrap{
+    position:fixed; top:2.2rem; left:50%; transform:translateX(-50%);
+    text-align:center; z-index:30; user-select:none;
+    filter: drop-shadow(0 2px 12px rgba(255,105,180,.35));
+  }
+  .title{
+    font-weight:800;
+    font-size: clamp(22px, 4vw, 44px);
+    letter-spacing:.5px;
+    color:#b3185c;
+    text-shadow: 0 2px 0 #ffe, 0 6px 18px rgba(255,0,100,.25);
+  }
+  .subtitle{
+    margin-top:.35rem;
+    font-weight:700;
+    font-size: clamp(16px, 2.5vw, 26px);
+    color:#cc0f6c;
+  }
+  .from{
+    margin-top:.25rem;
+    font-weight:700;
+    font-size: clamp(14px, 2vw, 22px);
+    color:#a30759;
+    opacity:.9;
+  }
+
+  /* Message card */
+  .card{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    z-index:10; pointer-events:none;
+  }
+  .bubble{
+    background: rgba(255,255,255,.85);
+    border: 2px solid rgba(255,105,180,.35);
+    border-radius: 24px;
+    padding: clamp(16px, 3vw, 28px) clamp(18px, 3.2vw, 32px);
+    max-width:min(900px, 86vw);
+    box-shadow: 0 20px 60px rgba(255,105,180,.25), 0 2px 0 #fff;
+    backdrop-filter: blur(6px);
+    transform: translateY(10px);
+    animation: popIn .9s cubic-bezier(.2,.85,.25,1) both;
+  }
+  @keyframes popIn{0%{opacity:0; transform:translateY(18px) scale(.98)} 100%{opacity:1; transform:translateY(0) scale(1)}}
+  .msg{
+    font-size: clamp(18px, 2.6vw, 30px);
+    line-height:1.4;
+    font-weight:700;
+    color:#80214f;
+    text-align:center;
+  }
+
+  /* Floating flowers & hearts */
+  .float-layer{position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden}
+  .petal, .heart, .gift{
+    position:absolute; top:110vh;
+    font-size: 18px;
+    opacity:.9;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.08));
+  }
+  @keyframes floatUp{
+    0%{transform: translateY(0) translateX(0) rotate(0deg); opacity:.0}
+    10%{opacity:.9}
+    100%{transform: translateY(-120vh) translateX(var(--dx, 0px)) rotate(360deg); opacity:0}
+  }
+
+  /* Fireworks canvas overlay */
+  canvas#fw{position:fixed; inset:0; z-index:8; pointer-events:none; mix-blend-mode:screen}
+
+  /* Sparkle (glitter) */
+  .spark{ position:fixed; inset:0; pointer-events:none; background:
+    radial-gradient(3px 3px at 10% 20%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(4px 4px at 40% 60%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(2px 2px at 80% 30%, rgba(255,255,255,.9), transparent 60%);
+    opacity:.25; animation: twinkle 4s ease-in-out infinite alternate;
+    z-index:4
+  }
+  @keyframes twinkle{
+    0%{opacity:.15; filter:hue-rotate(0deg)}
+    100%{opacity:.35; filter:hue-rotate(25deg)}
+  }
+
+  /* Start overlay if autoplay blocked */
+  .overlay{
+    position:fixed; inset:0; background:linear-gradient(180deg, rgba(255,230,243,.88), rgba(255,217,238,.9));
+    backdrop-filter: blur(4px);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    z-index:50; text-align:center;
+  }
+  .overlay h2{
+    font-size: clamp(20px, 3.4vw, 36px);
+    color:#9a0d58; margin:0 0 .6rem; font-weight:800
+  }
+  .overlay p{color:#a61e68; margin:.2rem 0 .9rem; font-weight:600}
+  .btn{
+    appearance:none; border:none; border-radius:999px; padding:.9rem 1.4rem;
+    font-weight:800; letter-spacing:.3px; cursor:pointer;
+    box-shadow: 0 10px 24px rgba(255,105,180,.35), inset 0 -3px 0 rgba(0,0,0,.08);
+    background: linear-gradient(90deg, #ff83b6, #ff5fa3, #ff83b6);
+    color:#fff; transition: transform .08s ease, filter .2s;
+  }
+  .btn:active{ transform: translateY(1px) scale(.99) }
+  .hint{font-size:.95rem; opacity:.8; margin-top:.7rem}
+  .hide{display:none}
+
+  /* Footer note */
+  .footer{
+    position:fixed; bottom:10px; left:50%; transform:translateX(-50%);
+    font-size:12px; color:#a03b6b; opacity:.85; z-index:20
+  }
+</style>
+</head>
+<body>
+  <div class="title-wrap">
+    <div class="title">💖 Happy Women’s Day 20/10 💖</div>
+    <div class="subtitle">Gửi đến các bông hồng A1</div>
+    <div class="from">— From các anh zai A1 💪💐</div>
+  </div>
+
+  <canvas id="fw"></canvas>
+
+  <div class="card">
+    <div class="bubble"><div id="message" class="msg"></div></div>
+  </div>
+
+  <div class="float-layer" id="floatLayer"></div>
+  <div class="spark"></div>
+
+  <!-- Autoplay helper overlay -->
+  <div id="overlay" class="overlay">
+    <h2>💖 Chạm để bắt đầu thiệp 20/10</h2>
+    <p>Nhạc & hiệu ứng sẽ bật ngay 🎶🎆</p>
+    <button id="startBtn" class="btn">Bắt đầu ngay 💕</button>
+    <div class="hint">Nếu trình duyệt đã bật tự động, màn hình này sẽ tự ẩn sau 1–2 giây.</div>
+  </div>
+
+  <!-- YouTube Player -->
+  <div id="player" class="hide" aria-hidden="true"></div>
+
+  <div class="footer">💗 Tự động lật mỗi 5 giây · Hiệu ứng rộn ràng · Nền hồng pastel</div>
+
+<script>
+// ====== Messages (15) ======
+const messages = [
+  "Học thì ít, chơi thì nhiều, nhưng điểm thì phải max nha! 🎉",
+  "Chúc bạn vượt qua mọi kỳ thi dễ như đi chợ, mà đi chợ thì phải mua đồ sale! 🎁",
+  "Tuổi trẻ là phải cháy hết mình, nhưng nhớ chừa lại tí sức để thức đêm làm deadline! 🔥",
+  "Deadline có thể trễ, nhưng niềm vui và đam mê thì không bao giờ! 🥳",
+  "Chúc bạn luôn 'pro' trong mọi môn, trừ môn 'ngủ nướng' và 'trì hoãn'! 😴",
+  "Đừng lo ế, chỉ cần giỏi là có người theo, theo để hỏi bài thôi! 😆",
+  "Sống ảo thì ít, sống thật nhiều, và làm thật nhiều điều phi thường nhé! ✨",
+  "Chúc bạn tiền tài dồi dào, không phải lo ăn mì gói cuối tháng! 💰",
+  "'Đường đến thành công không trải hoa hồng, nhưng trong ba lô luôn có hoa để ngắm!' 💐",
+  "Chúc bạn luôn lạc quan như nhân vật chính, và gặp toàn 'plot twist' vui vẻ! 🎬",
+  "Học tập như một chiến binh, chơi như một vị vua! 👑",
+  "Ăn ngon, ngủ kĩ, không quên 'cày' kiến thức và 'cày' crush! 😉",
+  "Chúc bạn mỗi ngày đều là một trải nghiệm đáng nhớ, đừng để tuổi trẻ trôi qua vô vị! 💫",
+  "Giữ vững phong độ học hành, nhưng cũng nhớ 'giải cứu' bản thân khỏi stress nha! 🆘",
+  "Chúc bạn có một thanh xuân rực rỡ, đầy màu sắc hồng pastel như thiệp này! 💖"
+];
+
+// ====== Slide show logic ======
+const msgEl = document.getElementById('message');
+let idx = 0;
+function showMessage(i){
+  msgEl.innerText = messages[i % messages.length];
+  msgEl.parentElement.classList.remove('animate');
+  void msgEl.parentElement.offsetWidth;
+  msgEl.parentElement.classList.add('animate');
+}
+setInterval(()=>{
+  idx++; showMessage(idx);
+  burstFireworks(); // emphasize on slide change
+}, 5000);
+
+// ====== Floating petals / hearts / gifts ======
+const floatLayer = document.getElementById('floatLayer');
+const floatEmojis = ["🌸","🌸","🌺","🌷","💖","💗","💞","🎁","💐","🌸","💖"];
+function spawnFloat(){
+  const el = document.createElement('div');
+  el.className = ['petal','heart','gift'][Math.floor(Math.random()*3)];
+  el.textContent = floatEmojis[Math.floor(Math.random()*floatEmojis.length)];
+  const size = 22 + Math.random()*30;
+  const left = Math.random()*100;
+  const dur = 7 + Math.random()*9; // rộn ràng
+  const dx = (Math.random()*260 - 130) + 'px';
+  el.style.left = left + 'vw';
+  el.style.fontSize = size + 'px';
+  el.style.setProperty('--dx', dx);
+  el.style.animationDuration = dur+'s';
+  floatLayer.appendChild(el);
+  setTimeout(()=>el.remove(), dur*1000);
+}
+setInterval(spawnFloat, 220); // dày đặc hơn
+
+// ====== Fireworks (canvas) ======
+const canvas = document.getElementById('fw');
+const ctx = canvas.getContext('2d',{alpha:true});
+let W, H;
+function resize(){
+  W = canvas.width = innerWidth * devicePixelRatio;
+  H = canvas.height = innerHeight * devicePixelRatio;
+}
+addEventListener('resize', resize); resize();
+
+const particles = [];
+function rnd(min,max){return Math.random()*(max-min)+min}
+function hsv2rgb(h,s,v){
+  let f = (n, k=(n+h/60)%6) => v - v*s*Math.max(Math.min(k,4-k,1),0);
+  return [f(5),f(3),f(1)];
+}
+function firework(x,y){
+  const n = 100 + Math.floor(Math.random()*80);
+  const hue = Math.random()*360;
+  for(let i=0;i<n;i++){
+    const angle = (i/n)*Math.PI*2;
+    const speed = rnd(2.4,5.8) * devicePixelRatio;
+    const vx = Math.cos(angle)*speed, vy = Math.sin(angle)*speed;
+    const life = rnd(40,80);
+    const [r,g,b] = hsv2rgb(hue + rnd(-20,20), 0.9, 1);
+    particles.push({x:x*devicePixelRatio,y:y*devicePixelRatio,vx,vy,life,ttl:life,
+      color:`rgba(${Math.floor(r*255)},${Math.floor(g*255)},${Math.floor(b*255)},`});
+  }
+}
+function burstFireworks(){
+  for(let i=0;i<3;i++){
+    firework(rnd(0.15*innerWidth,0.85*innerWidth), rnd(0.2*innerHeight,0.65*innerHeight));
+  }
+}
+addEventListener('click', e=>firework(e.clientX,e.clientY));
+setInterval(()=>firework(rnd(0.08*innerWidth,0.92*innerWidth), rnd(0.12*innerHeight,0.75*innerHeight)), 950);
+
+// Beat light (simple reactive glow)
+let beat = 0;
+setInterval(()=>{
+  beat = (beat+1)%6;
+  document.body.style.filter = beat%2 ? "brightness(1.06) saturate(1.08)" : "brightness(1.0) saturate(1.0)";
+}, 500);
+
+// Render loop
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=particles.length-1;i>=0;i--){
+    const p = particles[i];
+    p.vy += 0.02*devicePixelRatio; // gravity
+    p.x += p.vx; p.y += p.vy; p.ttl--;
+    const alpha = Math.max(p.ttl/p.life,0);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.2*devicePixelRatio, 0, Math.PI*2);
+    ctx.fillStyle = p.color + alpha + ")";
+    ctx.fill();
+    if(p.ttl<=0) particles.splice(i,1);
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+
+// ====== YouTube Player (autoplay with fallback, loop) ======
+let player;
+function onYouTubeIframeAPIReady(){
+  player = new YT.Player('player', {
+    width:'0', height:'0',
+    videoId: 'hnFHypH9D04',
+    playerVars: {
+      autoplay: 1, controls: 0, modestbranding: 1, rel: 0,
+      loop: 1, playlist:'hnFHypH9D04',
+      enablejsapi: 1, playsinline: 1, origin: location.origin,
+      mute: 0
+    },
+    events:{
+      'onReady': e=>{
+        const p = e.target.playVideo();
+        if(p && p.catch){ p.catch(()=>document.getElementById('overlay').classList.remove('hide')); }
+        setTimeout(()=>{
+          if(e.target.getPlayerState()===1){ document.getElementById('overlay').classList.add('hide'); }
+        }, 1500);
+      },
+      'onStateChange': ev=>{
+        if(ev.data===1){ document.getElementById('overlay').classList.add('hide'); }
+      }
+    }
+  });
+}
+(function loadYT(){
+  const s=document.createElement('script');
+  s.src="https://www.youtube.com/iframe_api";
+  document.head.appendChild(s);
+})();
+
+// Overlay button
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  if(player && player.playVideo){
+    try{ player.unMute(); }catch{}
+    player.playVideo();
+  }
+  document.getElementById('overlay').classList.add('hide');
+});
+
+// Initial message
+document.getElementById('message').innerText = messages[0];
+</script>
+</body>
+</html>
